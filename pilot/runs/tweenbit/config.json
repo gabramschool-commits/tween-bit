@@ -1,0 +1,24 @@
+{
+  "data": "data/tweenbit",
+  "out": "runs/cpu_tweenbit",
+  "head": "palette",
+  "epochs": 3,
+  "batch": 64,
+  "lr": 0.002,
+  "weight_decay": 0.0001,
+  "base": 32,
+  "depth": 3,
+  "gaps": [
+    1,
+    2
+  ],
+  "moving_weight": 4.0,
+  "max_train": 16000,
+  "max_val": 1500,
+  "workers": 1,
+  "device": "cpu",
+  "seed": 0,
+  "params": 1937634,
+  "train_triplets": 16000,
+  "val_triplets": 1500
+}

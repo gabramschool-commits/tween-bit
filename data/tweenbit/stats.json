@@ -1,0 +1,166 @@
+{
+  "ulpc_commit": "86a3719ee4a7e2e9fb27c7c152e29a741d3e930a",
+  "seed": 2026,
+  "item_pool_sizes": {
+    "in_distribution": 140,
+    "ood": 66
+  },
+  "splits": {
+    "train": {
+      "frames_sha1": "33bcadd893bf1ba3",
+      "characters": 300,
+      "sequences": 7696,
+      "frames": 60964,
+      "triplets_gap1_and_gap2": 86960,
+      "sequences_per_animation": {
+        "walk": 1200,
+        "run": 668,
+        "slash": 1200,
+        "thrust": 1180,
+        "spellcast": 1200,
+        "shoot": 1180,
+        "hurt": 300,
+        "jump": 768
+      },
+      "body_types": {
+        "male": 112,
+        "female": 96,
+        "teen": 92
+      },
+      "palette_size_mean": 31.0325,
+      "palette_size_max": 42,
+      "moving_pixel_share_mean": 0.1571929931640625,
+      "opaque_pixel_share": 0.2201073504317097,
+      "part_pixel_share": {
+        "background": 0.7798926495682903,
+        "body": 0.03009958682070566,
+        "head": 0.02693734820703612,
+        "hair": 0.0800476534755655,
+        "clothes": 0.03772475642643609,
+        "legs": 0.02669772885304237,
+        "shoes": 0.018600276648923955
+      }
+    },
+    "val": {
+      "frames_sha1": "40831364524166aa",
+      "characters": 40,
+      "sequences": 1036,
+      "frames": 8216,
+      "triplets_gap1_and_gap2": 11728,
+      "sequences_per_animation": {
+        "walk": 160,
+        "run": 92,
+        "slash": 160,
+        "thrust": 160,
+        "spellcast": 160,
+        "shoot": 160,
+        "hurt": 40,
+        "jump": 104
+      },
+      "body_types": {
+        "female": 13,
+        "male": 20,
+        "teen": 7
+      },
+      "palette_size_mean": 31.29,
+      "palette_size_max": 39,
+      "moving_pixel_share_mean": 0.1525982666015625,
+      "opaque_pixel_share": 0.21869285754358872,
+      "part_pixel_share": {
+        "background": 0.7813071424564113,
+        "body": 0.030608595984588,
+        "head": 0.02949775019778481,
+        "hair": 0.07234698539815604,
+        "clothes": 0.04043602873775256,
+        "legs": 0.026037199471686343,
+        "shoes": 0.019766297753620984
+      }
+    },
+    "test": {
+      "frames_sha1": "b00b4d90c2ee1f0e",
+      "characters": 40,
+      "sequences": 1028,
+      "frames": 8164,
+      "triplets_gap1_and_gap2": 11648,
+      "sequences_per_animation": {
+        "walk": 160,
+        "slash": 160,
+        "thrust": 160,
+        "spellcast": 160,
+        "shoot": 160,
+        "hurt": 40,
+        "run": 88,
+        "jump": 100
+      },
+      "body_types": {
+        "teen": 15,
+        "male": 9,
+        "female": 16
+      },
+      "palette_size_mean": 30.2575,
+      "palette_size_max": 40,
+      "moving_pixel_share_mean": 0.1449761962890625,
+      "opaque_pixel_share": 0.2178987075977615,
+      "part_pixel_share": {
+        "background": 0.7821012924022385,
+        "body": 0.030094907425128613,
+        "head": 0.02735852284036624,
+        "hair": 0.0762601531877756,
+        "clothes": 0.03814613532926568,
+        "legs": 0.02915991222899314,
+        "shoes": 0.01687907658623224
+      }
+    },
+    "ood": {
+      "frames_sha1": "5ea098204722e83b",
+      "characters": 40,
+      "sequences": 1072,
+      "frames": 8432,
+      "triplets_gap1_and_gap2": 12016,
+      "sequences_per_animation": {
+        "walk": 160,
+        "slash": 160,
+        "thrust": 160,
+        "spellcast": 160,
+        "shoot": 160,
+        "hurt": 40,
+        "run": 104,
+        "jump": 128
+      },
+      "body_types": {
+        "female": 10,
+        "male": 14,
+        "teen": 16
+      },
+      "palette_size_mean": 30.63,
+      "palette_size_max": 40,
+      "moving_pixel_share_mean": 0.160516357421875,
+      "opaque_pixel_share": 0.21706504749392197,
+      "part_pixel_share": {
+        "background": 0.782934952506078,
+        "body": 0.026653630005114445,
+        "head": 0.032058802682489326,
+        "hair": 0.07272796341318785,
+        "clothes": 0.036842534392789374,
+        "legs": 0.0231712963820861,
+        "shoes": 0.025610820618254863
+      }
+    }
+  },
+  "anim_names": [
+    "walk",
+    "run",
+    "slash",
+    "thrust",
+    "spellcast",
+    "shoot",
+    "hurt",
+    "jump"
+  ],
+  "dir_names": [
+    "up",
+    "left",
+    "down",
+    "right"
+  ]
+}

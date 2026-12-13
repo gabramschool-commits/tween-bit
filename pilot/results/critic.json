@@ -1,0 +1,63 @@
+{
+  "real_accepted": 0.774,
+  "detection_rate": {
+    "copy_prev": 1.0,
+    "blend": 0.996,
+    "tweenbit": 0.875,
+    "rgb_unet": 0.924
+  },
+  "fool_rate": {
+    "copy_prev": 0.0,
+    "blend": 0.0040000000000000036,
+    "tweenbit": 0.125,
+    "rgb_unet": 0.07599999999999996
+  },
+  "train_loss": [
+    0.5945701320325175,
+    0.4405484353342364,
+    0.36876333432812847
+  ],
+  "note": "trained on val split (real vs. all methods), tested on test split",
+  "confusion": {
+    "copy_prev": [
+      [
+        774,
+        226
+      ],
+      [
+        0,
+        1000
+      ]
+    ],
+    "blend": [
+      [
+        774,
+        226
+      ],
+      [
+        4,
+        996
+      ]
+    ],
+    "tweenbit": [
+      [
+        774,
+        226
+      ],
+      [
+        125,
+        875
+      ]
+    ],
+    "rgb_unet": [
+      [
+        774,
+        226
+      ],
+      [
+        76,
+        924
+      ]
+    ]
+  }
+}

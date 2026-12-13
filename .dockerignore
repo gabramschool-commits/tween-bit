@@ -1,0 +1,9 @@
+data/
+runs/
+results/
+results_cpu/
+pilot/
+notebooks/
+hf_space/
+**/__pycache__
+.git

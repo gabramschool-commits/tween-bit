@@ -1,0 +1,10 @@
+# Dependencies of the web app only (training uses ../requirements.txt).
+# Streamlit Community Cloud picks this file up because it sits next to app/streamlit_app.py,
+# and the Hugging Face Dockerfile installs it too.
+# On Linux x86-64 with Python 3.12 (Docker image + Streamlit Cloud with Python 3.12) we install
+# the small CPU-only PyTorch wheel (~200 MB instead of several GB of CUDA libraries).
+streamlit==1.68.0
+numpy==2.5.5
+pillow==13.0.0
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; python_version == "3.12" and platform_machine == "x86_64" and sys_platform == "linux"
+torch==2.15.0 ; python_version != "3.12" or platform_machine != "x86_64" or sys_platform != "linux"

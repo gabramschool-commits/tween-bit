@@ -1,0 +1,11 @@
+[server]
+# Needed for file uploads inside the Hugging Face Spaces iframe (otherwise: AxiosError 403)
+enableXsrfProtection = false
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#6c4cf0"

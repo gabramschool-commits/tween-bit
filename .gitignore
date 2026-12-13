@@ -1,0 +1,11 @@
+# raw LPC download (rebuild with: python -m tweenbit.build_dataset --download)
+data/ulpc/
+# built dataset (~40 MB) - keep it in Drive / a release instead of git
+data/tweenbit/*.npz
+# checkpoints: keep best.pt out of git too if your repo gets big
+runs/**/last.pt
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# staging folder made by `python -m tweenbit.deploy_hf`
+hf_space/
