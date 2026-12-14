@@ -1,0 +1,27 @@
+{
+  "data": "data/tweenbit",
+  "out": "runs\\abl_noweight",
+  "head": "palette",
+  "epochs": 10,
+  "batch": 64,
+  "lr": 0.002,
+  "weight_decay": 0.0001,
+  "base": 32,
+  "depth": 3,
+  "gaps": [
+    1,
+    2
+  ],
+  "no_copy": false,
+  "moving_weight": 0.0,
+  "max_train": null,
+  "max_val": 3000,
+  "workers": 2,
+  "device": "cuda",
+  "seed": 0,
+  "init": null,
+  "resume": true,
+  "params": 1937634,
+  "train_triplets": 86960,
+  "val_triplets": 3000
+}

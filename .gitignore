@@ -4,8 +4,14 @@ data/ulpc/
 data/tweenbit/*.npz
 # checkpoints: keep best.pt out of git too if your repo gets big
 runs/**/last.pt
+runs/**/last.tmp
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 # staging folder made by `python -m tweenbit.deploy_hf`
 hf_space/
+
+# local training
+.venv/
+quick/
+logs/

@@ -114,6 +114,8 @@ def main(argv=None):
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--init", default=None, help="start from these weights (a best.pt) instead of random - fine-tuning")
+    ap.add_argument("--resume", action="store_true",
+                    help="continue an interrupted run from OUT/last.pt (same settings); does nothing if already finished")
     args = ap.parse_args(argv)
 
     seed_everything(args.seed)
@@ -146,8 +148,28 @@ def main(argv=None):
     print(f"[train] head={args.head} params={cfg['params']:,} device={device} "
           f"train={len(train_ds):,} val={len(val_ds):,} triplets, {len(train_dl)} steps/epoch")
 
-    hist, best = [], -1.0
-    for epoch in range(1, args.epochs + 1):
+    hist, best, start = [], -1.0, 1
+    last = out / "last.pt"
+    if args.resume and last.exists():
+        prev = torch.load(last, map_location=device, weights_only=False)
+        state = prev.get("train_state")
+        same = state is not None and all(prev["config"].get(k) == cfg[k] for k in
+                                         ("head", "base", "depth", "epochs", "batch", "lr", "no_copy",
+                                          "moving_weight", "max_train", "gaps"))
+        if not same:
+            print("[train] --resume: last.pt is from different settings or an older version; starting fresh")
+        else:
+            model.load_state_dict(prev["model"])
+            opt.load_state_dict(state["opt"])
+            sched.load_state_dict(state["sched"])
+            scaler.load_state_dict(state["scaler"])
+            hist, best, start = state["hist"], state["best"], prev["epoch"] + 1
+            if start > args.epochs:
+                print(f"[train] already finished ({args.epochs} epochs, best val acc_moving = {best:.4f}). "
+                      f"Nothing to do.")
+                return
+            print(f"[train] resuming at epoch {start}/{args.epochs} (best so far {best:.4f})")
+    for epoch in range(start, args.epochs + 1):
         model.train()
         t0, tot, n = time.time(), 0.0, 0
         for step, batch in enumerate(train_dl):
@@ -174,10 +196,13 @@ def main(argv=None):
         print(f"[epoch {epoch}/{args.epochs}] train {rec['train_loss']:.4f} | val {val_loss:.4f} | "
               f"acc_moving {s['acc_moving']:.3f} | macroF1 {s['macro_f1']:.3f} | {rec['seconds']:.0f}s", flush=True)
         ckpt = {"model": model.state_dict(), "config": cfg, "epoch": epoch, "val": s}
-        torch.save(ckpt, out / "last.pt")
         if s["acc_moving"] > best:
             best = s["acc_moving"]
             torch.save(ckpt, out / "best.pt")
+        state = {"opt": opt.state_dict(), "sched": sched.state_dict(), "scaler": scaler.state_dict(),
+                 "hist": hist, "best": best}
+        torch.save(ckpt | {"train_state": state}, out / "last.tmp")
+        (out / "last.tmp").replace(out / "last.pt")  # atomic: a crash never leaves a half-written last.pt
         (out / "history.json").write_text(json.dumps(hist, indent=2))
         plot_curves(hist, out / "curves.png")
     print(f"[train] done. best val acc_moving = {best:.4f}. Files in {out}/")

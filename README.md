@@ -75,10 +75,27 @@ docker build -t tween-bit . && docker run -p 8501:8501 tween-bit
 
 Edit `app/app_config.json` to show your group name, course and links in the sidebar.
 
+## Train on your own PC (Windows, NVIDIA GPU)
+
+No Colab needed, and nothing is lost if the run is interrupted. Full walkthrough:
+[`docs/Tween-Bit_Local_Training_Guide.pdf`](docs/Tween-Bit_Local_Training_Guide.pdf).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup_local.ps1            # one time: environment, GPU PyTorch, dataset
+powershell -ExecutionPolicy Bypass -File scripts\train_local.ps1 -Quick     # 5-10 minute test
+powershell -ExecutionPolicy Bypass -File scripts\train_local.ps1            # the real run
+powershell -ExecutionPolicy Bypass -File scripts\train_local.ps1 -Ablations # ...plus the two ablations
+```
+
+Stop it any time and run the same command again: finished steps are skipped, and an interrupted training run
+continues from its last finished epoch (`python -m tweenbit.train ... --resume`). On Linux or macOS use
+`python -m tweenbit.pipeline` with the same options (`--quick`, `--ablations`, `--status`).
+
 ## Repository layout
 
 ```
-docs/Tween-Bit_Execution_Guide.pdf   step-by-step guide: 14 steps, 12-day plan, troubleshooting, presentation
+docs/Tween-Bit_Execution_Guide.pdf       step-by-step guide: 14 steps, plans, troubleshooting, presentation
+docs/Tween-Bit_Local_Training_Guide.pdf  training on your own Windows PC instead of Colab
 tweenbit/
   lpc.py            reads the ULPC sprite repo, recolours + composites random characters, part maps
   build_dataset.py  downloads LPC art (pinned commit) and writes data/tweenbit/{train,val,test,ood}.npz + stats.json
@@ -94,6 +111,10 @@ tweenbit/
   sprite_io.py      reads, fits and exports sprites for the web app (PNG strips, GIFs)
   make_demo.py      builds app/demo_sprites.npz from the test and ood splits
   deploy_hf.py      one-command deploy to a Hugging Face Docker Space
+  pipeline.py       runs every step in order, skips finished ones, resumes interrupted training
+scripts/
+  setup_local.ps1   Windows: one-time setup (Python environment, GPU PyTorch, dataset)
+  train_local.ps1   Windows: run / resume the whole pipeline
 app/
   streamlit_app.py  the web app (4 tabs)
   requirements.txt  pinned app dependencies (CPU-only PyTorch on Python 3.12)
